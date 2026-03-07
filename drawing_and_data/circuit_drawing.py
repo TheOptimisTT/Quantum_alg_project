@@ -33,7 +33,7 @@ for i in reversed(range(n-1)):
     uncarry(qc, c_q[i], a_q[i], b_q[i], c_q[i+1])
     sum_gate(qc, c_q[i], a_q[i], b_q[i])
 
-print("\n--- ВИЗУАЛИЗАЦИЯ НА КВАНТОВИЯ СУМАТОР (TEXT MODE) ---\n")
+print("\n--- ВИЗУАЛИЗАЦИЯ НА КВАНТОВИЯ СУМАТОР ---\n")
 print(qc.draw(output='text'))
 
 qc_carry = QuantumCircuit(4) # cin, a, b, cout

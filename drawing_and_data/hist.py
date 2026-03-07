@@ -75,7 +75,7 @@ counts = result.get_counts()
 print(f"Резултат за {A} + {B} = 30 (11110)")
 print("Генериране на хистограма...")
 
-# Настройка на стила и заглавието
+#display stuff
 fig = plot_histogram(counts, 
                      title=f"Разпределение на резултатите за 15 + 15 (1024 shots)\nВерният отговор '11110' (30) е доминиращ",
                      figsize=(12, 7),

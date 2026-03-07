@@ -1,7 +1,6 @@
 from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
 
-# Дефиниране на логическите блокове
 # =================================
 def carry(qc, cin, a, b, cout):
     qc.ccx(a, b, cout)
