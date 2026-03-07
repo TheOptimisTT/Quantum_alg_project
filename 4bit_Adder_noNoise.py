@@ -25,33 +25,26 @@ print("-" * 45)
 
 for A in range(16):
     for B in range(16):
-        # Дефиниране на кубити: 4 за A, 4 за B, 5 за carry
-        # Общо 13 кубита и 5 класически бита.
         qc = QuantumCircuit(13, 5)
         
         a_q = list(range(0, 4))
         b_q = list(range(4, 8))
         c_q = list(range(8, 13))
 
-        # Инициализация на входните числа
         for i in range(n):
             if (A >> i) & 1: qc.x(a_q[i])
             if (B >> i) & 1: qc.x(b_q[i])
 
-        # СТЪПКА 1: Изчисляване на преносите (Carry chain)
         for i in range(n):
             carry(qc, c_q[i], a_q[i], b_q[i], c_q[i+1])
 
-        # СТЪПКА 2: Последен бит сума
         qc.cx(a_q[n-1], b_q[n-1])
         sum_gate(qc, c_q[n-1], a_q[n-1], b_q[n-1])
 
-        # СТЪПКА 3: Обратно изчисляване (Uncompute), за да извлечем сумите в B
         for i in reversed(range(n-1)):
             uncarry(qc, c_q[i], a_q[i], b_q[i], c_q[i+1])
             sum_gate(qc, c_q[i], a_q[i], b_q[i])
 
-        # Измерване: Резултатът е в b[0]-b[3] и последното carry c[4]
         for i in range(n):
             qc.measure(b_q[i], i)
         qc.measure(c_q[4], 4)
